@@ -1,0 +1,32 @@
+# --- Java / Spring Boot / Gradle / Maven ---
+target/
+build/
+.gradle/
+*.jar
+*.war
+
+# --- Eclipse 設定ファイル ---
+.settings/
+.project
+.classpath
+bin/
+
+# --- React / Node.js ---
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# --- SQLite データベースファイル ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- 環境変数・パスワード類（漏洩防止） ---
+.env
+application-local.properties
+
+# --- OS・エディタの一時ファイル ---
+.DS_Store
+Thumbs.db
+.vscode/
