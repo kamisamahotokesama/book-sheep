@@ -1,0 +1,492 @@
+/* =============================================================================
+ * Book Sheep 専用スタイルシート（App.css）
+ * -----------------------------------------------------------------------------
+ * 温かみのあるベージュと落ち着いたモスグリーンを基調に、
+ * トップ・条件入力・おすすめ結果・ログイン・管理画面全体のデザインを定義している。
+ * ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+ * 1. 全体リセット・ページ基本レイアウト
+ * ----------------------------------------------------------------------------- */
+/* 全要素で padding や border を幅・高さの計算に含め、レイアウト崩れを防ぐ */
+* {
+  box-sizing: border-box;
+}
+
+/* ページ全体の背景色・基本文字色・日本語向けフォント設定 */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  background-color: #f6f4ef;
+  color: #333;
+}
+
+/* コンテンツ全体の最大幅を 600px に制限し、画面中央に配置する外枠 */
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* -----------------------------------------------------------------------------
+ * 2. 全画面共通ヘッダー（アプリ名・キャッチコピー）
+ * ----------------------------------------------------------------------------- */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: #4a5d4e;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* -----------------------------------------------------------------------------
+ * 3. メインコンテンツの白いカード枠
+ * ----------------------------------------------------------------------------- */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* -----------------------------------------------------------------------------
+ * 4. 条件入力画面（天気・気分の選択チップと決定ボタン）
+ * ----------------------------------------------------------------------------- */
+.selector-group {
+  margin-bottom: 22px;
+}
+
+.selector-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #4a5d4e;
+}
+
+/* 選択ボタンを横並びにして、画面幅に応じて自動折り返しする */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 丸みのあるタグ型選択ボタン（通常時） */
+.chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #d5d0c5;
+  background: #faf9f6;
+  color: #444;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* マウスを乗せたときに枠線をグリーンへ変化させる */
+.chip:hover {
+  border-color: #6b8e72;
+}
+
+/* 選択中のチップボタン（塗りつぶし・白文字で強調） */
+.chip.active {
+  background: #6b8e72;
+  border-color: #6b8e72;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 各画面のメインアクションボタン（検索・ログイン・登録など共通） */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #4a5d4e;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.submit-btn:hover {
+  background: #3a4a3e;
+}
+
+/* ボタンが無効（disabled）のときの薄いグレー表示 */
+.submit-btn:disabled {
+  background: #a5b0a8;
+  cursor: not-allowed;
+}
+
+/* 通信失敗やログイン失敗時の赤文字エラーメッセージ */
+.error-msg {
+  color: #c0392b;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* -----------------------------------------------------------------------------
+ * 5. おすすめ本紹介画面（結果表示ボックス・書籍情報）
+ * ----------------------------------------------------------------------------- */
+.result-box {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 12px;
+  background: #f9f7f2;
+  border-left: 5px solid #6b8e72;
+}
+
+/* 「晴れ × 嬉しい・ありがとう」などを示す小さなラベルバッジ */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #e3ebe5;
+  color: #3e5944;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.book-title {
+  margin: 12px 0 6px;
+  font-size: 1.4rem;
+  color: #2c3e50;
+}
+
+.book-author {
+  margin: 0 0 14px;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* おすすめコメント・あらすじ本文の読みやすい行間設定 */
+.book-desc {
+  margin: 0;
+  line-height: 1.7;
+  color: #444;
+}
+
+/* -----------------------------------------------------------------------------
+ * 6. タブ切り替えナビゲーション（タブ形式UI用）
+ * ----------------------------------------------------------------------------- */
+.tab-nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px;
+  border: 1.5px solid #d5d0c5;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn.active {
+  background: #4a5d4e;
+  border-color: #4a5d4e;
+  color: #ffffff;
+}
+
+/* -----------------------------------------------------------------------------
+ * 7. 本棚管理フォーム・ログインフォーム共通スタイル
+ * ----------------------------------------------------------------------------- */
+.section-title {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+  color: #4a5d4e;
+}
+
+.book-form .form-row {
+  margin-bottom: 14px;
+}
+
+.book-form label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #555;
+}
+
+/* テキスト入力欄・プルダウン・複数行入力欄の見た目を統一 */
+.book-form input,
+.book-form select,
+.book-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #d5d0c5;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #faf9f6;
+}
+
+/* 入力欄を選択（フォーカス）したときに枠線をグリーンにして視認性を上げる */
+.book-form input:focus,
+.book-form select:focus,
+.book-form textarea:focus {
+  outline: none;
+  border-color: #6b8e72;
+  background: #fff;
+}
+
+/* 2列横並びレイアウト（著者名と出版社、天気と気分、検索と並び替えなど） */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* 登録完了時の緑文字メッセージ */
+.success-msg {
+  margin-top: 12px;
+  text-align: center;
+  color: #2e7d32;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* セクション同士を区切る水平線 */
+.divider {
+  border: none;
+  border-top: 1px solid #e6e2d8;
+  margin: 28px 0;
+}
+
+/* -----------------------------------------------------------------------------
+ * 8. 蔵書一覧リスト（管理画面の書籍カード・削除ボタン）
+ * ----------------------------------------------------------------------------- */
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 1冊分のカード（左に書籍情報、右に削除ボタンを配置） */
+.book-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f9f7f2;
+  border: 1px solid #e6e2d8;
+}
+
+.book-item-info h3 {
+  margin: 6px 0 4px;
+  font-size: 1rem;
+  color: #2c3e50;
+}
+
+.book-item-info h3 small {
+  font-weight: normal;
+  color: #666;
+}
+
+.book-item-info p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* 一覧カード内で使う小さめサイズのバッジ */
+.badge.small {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+}
+
+/* 誤操作に気づきやすい赤系の削除ボタン */
+.delete-btn {
+  padding: 6px 12px;
+  border: 1px solid #e0b4b4;
+  border-radius: 6px;
+  background: #fff5f5;
+  color: #c0392b;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+/* -----------------------------------------------------------------------------
+ * 9. おすすめコメントとあらすじのセクション分け
+ * ----------------------------------------------------------------------------- */
+.book-section {
+  margin-top: 14px;
+}
+
+.book-section-label {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: bold;
+  color: #4a5d4e;
+  margin-bottom: 4px;
+}
+
+/* あらすじ枠の上部に点線を入れてコメントと視覚的に区切る */
+.synopsis-box {
+  padding-top: 12px;
+  border-top: 1px dashed #dcd7cb;
+}
+
+/* 一覧表示内のコメント・あらすじの余白と文字色調整 */
+.item-comment {
+  margin-top: 6px !important;
+  color: #3e5944 !important;
+  font-weight: 500;
+}
+
+.item-synopsis {
+  margin-top: 4px !important;
+  color: #666 !important;
+}
+
+/* -----------------------------------------------------------------------------
+ * 10. 複数ページ化用のスタイル（トップ・ボタンリンク・遷移フッター・管理画面）
+ * ----------------------------------------------------------------------------- */
+/* ヘッダータイトルのリンク下線を消して元の文字色を維持 */
+.header-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* トップページ用の中央揃えカード */
+.top-card {
+  text-align: center;
+  padding: 36px 28px;
+}
+
+.top-sheep {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.top-subtitle {
+  color: #3e5944;
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+}
+
+.top-desc {
+  color: #555;
+  line-height: 1.8;
+  margin: 0 0 28px;
+  font-size: 0.95rem;
+}
+
+/* トップページ・管理者メニューの縦並びボタン群 */
+.top-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* Link（aタグ）をボタンと同じ見た目で横幅いっぱいに広げる */
+.link-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+/* 白背景＋グリーン枠線のサブボタン（管理者ログイン・ログアウト用） */
+.secondary-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1.5px solid #4a5d4e;
+  background: #ffffff;
+  color: #4a5d4e;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.secondary-btn:hover {
+  background: #f0f4f1;
+}
+
+/* 各画面下部の「戻る」リンクエリア */
+.nav-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.back-link {
+  color: #4a5d4e;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* 結果画面下部の再検索ボタン・戻るリンクの縦並び */
+.result-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ログイン画面の仮アカウント案内テキスト */
+.login-hint {
+  font-size: 0.82rem;
+  color: #777;
+  margin-top: -6px;
+  margin-bottom: 16px;
+}
+
+/* 管理者メニューの説明文 */
+.admin-lead {
+  color: #555;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* 書誌情報管理画面の上部ヘッダー（見出しと戻るリンクを左右両端に配置） */
+.manage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* データ取得中のローディングメッセージ */
+.loading-msg {
+  text-align: center;
+  color: #4a5d4e;
+  padding: 20px 0;
+}

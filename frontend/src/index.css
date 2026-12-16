@@ -1,0 +1,150 @@
+/* =============================================================================
+ * サイト全体のベーススタイルシート（index.css）
+ * -----------------------------------------------------------------------------
+ * Vite + React プロジェクト作成時に生成された初期ベーススタイル。
+ * サイト共通のCSS変数（色・フォント・影）やダークモード対応、
+ * アプリ全体の土台（#root）および見出し・段落の基本設定を定義している。
+ * ※実際の Book Sheep 固有のデザインは、後から読み込まれる App.css で上書きしている。
+ * ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+ * 1. ルート設定（CSS変数・基本フォント・文字のアンチエイリアス設定）
+ * ----------------------------------------------------------------------------- */
+:root {
+  /* ライトモード時の配色・枠線・影をCSS変数（カスタムプロパティ）として定義 */
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  /* 本文・見出し・コード表示で使うフォントファミリーの定義 */
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  /* ページ全体の基本文字サイズ（18px）・行間（145%）・字間・色設定 */
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+
+  /* ブラウザ上で文字を滑らかに読みやすく描画するための設定 */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* 画面幅が 1024px 以下（タブレット・スマホ等）では基本文字サイズを少し小さく調整 */
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * 2. ダークモード対応（OSやブラウザがダークテーマ設定のときに適用）
+ * ----------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* ダーク背景で見やすくなるように各種カラー変数を差し替え */
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  /* ダークモード時にアイコン色を反転して視認性を確保 */
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * 3. ページ外枠（body と React が描画される #root）
+ * ----------------------------------------------------------------------------- */
+/* ブラウザ標準の body 余白をリセット */
+body {
+  margin: 0;
+}
+
+/* React アプリ全体が流し込まれる土台要素（画面高さいっぱいの縦レイアウト） */
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* -----------------------------------------------------------------------------
+ * 4. 見出し（h1・h2）・段落（p）の基本スタイル
+ * ----------------------------------------------------------------------------- */
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+/* 大見出し（h1）：PCとタブレット以下でサイズと上下余白を切り替え */
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+
+/* 中見出し（h2）：PCとタブレット以下で文字サイズを調整 */
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+
+/* 段落（p）のブラウザ標準余白をリセット */
+p {
+  margin: 0;
+}
+
+/* -----------------------------------------------------------------------------
+ * 5. コード表記（code）・カウンター表示用（Vite初期テンプレート要素）
+ * ----------------------------------------------------------------------------- */
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
