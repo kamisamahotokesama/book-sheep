@@ -12,16 +12,53 @@
 
 ## 開発した背景や理由
 　図書館に足を運ばない人や、なにも読みたい本がない人でも興味が持てるような本の紹介がしたいと思った。また、自分の知らない本を知るきっかけになって欲しい。
+<br>工夫した点
+- 選択肢を選ぶだけで簡単におすすめ本が表示されるようにした
+- 本の登録削除は管理者ページで行うようにした
+- 管理者ページにはログイン機能をつけて、一般ユーザーが勝手に書き換えられないようにしている
+- 本の登録機能を実装し、手動で本を登録するようにした
+- 登録した本の一覧を検索や並び替えができるようにした
+<br>苦労した点
+- 選択肢とおすすめ本の連携が難しかった
+- 本の登録とデータベースの連携が難しかった
+<br>つまずいた点
+- マスコットキャラクターを作ったが、表示がうまくいかず、今回は時間がなかったので諦めた
+<br>今後実装したい点
+- 書誌情報を手入力以外に、国会図書館のデータを使えるようにしたい
+- おすすめ本ページに書影を表示できるようにしたい
+- 全国の図書館のURLを乗せれば、おすすめ本がどの図書館にあるか検索できる
+
 ## アプリケーションのURL（本番環境がある場合）
+- 本番環境は未公開（ローカル環境での動作確認のため、以下に全画面のデモ画像を掲載しています）
 
 ## アプリケーションのデモ画像
+### 1. トップページ（`/`）
+![トップページ](docs/images/01_top.png)
+
+### 2. 条件入力画面（`/select`）
+![条件入力画面](docs/images/02_select.png)
+
+### 3. おすすめ本紹介画面（`/result`）
+![おすすめ本紹介画面](docs/images/03_result.png)
+
+### 4. 管理者ログイン画面（`/login`）
+![管理者ログイン画面](docs/images/04_login.png)
+
+### 5. 管理者メニュー画面（`/admin`）
+![管理者メニュー画面](docs/images/05_admin_menu.png)
+
+### 6. 書誌情報管理画面：新規登録フォーム（`/admin/books`）
+![書誌情報管理画面（新規登録）](docs/images/06_admin_books_form.png)
+
+### 7. 書誌情報管理画面：検索・蔵書一覧（`/admin/books`）
+![書誌情報管理画面（検索・蔵書一覧）](docs/images/07_admin_books_list.png)
 
 
 ## 主な使⽤技術
 | Category | Technology Stack |
 | :--- | :--- |
-| Frontend | JavaScript, React, Vite, React Router, Axios |
-| Backend | Java 21, Spring Boot, Spring Data JPA |
+| Frontend | JavaScript, React, Vite, React Router, Axios, CSS |
+| Backend | Java 21, Spring Boot, Spring Data JPA, Spring Security |
 | Database | SQLite |
 | Build tools | Maven (`mvnw`), npm |
 | Design | Figma, draw.io |
@@ -61,4 +98,22 @@ erDiagram
         text comment "おすすめコメント"
         text synopsis "あらすじ"
         string image_file_name "表紙画像ファイル名"
-    }
+}
+```
+
+## インフラ構成図（システム構成図）
+※本アプリはローカル環境での動作を前提としているため、PC内の各コンポーネント間の連携構成を記載しています。
+
+```mermaid
+flowchart LR
+    User["ユーザー / 管理者<br/>（Webブラウザ）"]
+
+    subgraph Local ["ローカル環境（PC）"]
+        Frontend["Frontend<br/>React / Vite<br/>（localhost:5173）"]
+        Backend["Backend<br/>Java 21 / Spring Boot<br/>Spring Security / JPA<br/>（localhost:8080）"]
+        DB[("Database<br/>SQLite<br/>（book-sheep.db）")]
+    end
+
+    User <-->|"画面操作<br/>（HTTP）"| Frontend
+    Frontend <-->|"選書・管理・認証<br/>（REST API / JSON）"| Backend
+    Backend <-->|"データ操作<br/>（SQL / JPA）"| DB
