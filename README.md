@@ -117,3 +117,42 @@ flowchart LR
     User <-->|"画面操作<br/>（HTTP）"| Frontend
     Frontend <-->|"選書・管理・認証<br/>（REST API / JSON）"| Backend
     Backend <-->|"データ操作<br/>（SQL / JPA）"| DB
+```
+
+- **Frontend（React / Vite）**：画面表示とユーザー操作を受け付け、Axios を用いてバックエンドの REST API と通信する
+- **Backend（Spring Boot）**：天気・気分に応じた選書処理、Spring Security による管理者認証、Spring Data JPA を用いたデータ操作を行う
+- **Database（SQLite）**：書籍データおよび管理者アカウント情報を `book-sheep.db` に保存・管理する
+
+## ローカル環境での起動方法
+
+### 必要環境
+- Java 21
+- Node.js（npm）
+- SQLite（リポジトリ内のデータベースファイルを使用するため、別途DBの構築作業は不要です）
+- Git
+
+### インストール・起動手順
+
+```bash
+# 1. リポジトリをクローン
+git clone [https://github.com/kamisamahotokesama/book-sheep.git](https://github.com/kamisamahotokesama/book-sheep.git)
+cd book-sheep
+
+# 2. バックエンド (Spring Boot) を起動
+cd backend
+./mvnw spring-boot:run
+# ※ Windows（コマンドプロンプト）の場合は mvnw.cmd spring-boot:run
+# http://localhost:8080 で起動します
+
+# 3. フロントエンド (React) を起動（別のターミナルを開いて実行）
+cd frontend
+npm install
+npm run dev
+# http://localhost:5173 で起動します
+```
+
+### 動作確認用アカウント（管理者ログイン）
+- ブラウザで `http://localhost:5173/` にアクセスするとアプリを利用できます。
+- 管理者画面（`http://localhost:5173/login`）は以下のアカウントでログインできます。
+  - ログインID：`admin`
+  - パスワード：`sheep1234`
